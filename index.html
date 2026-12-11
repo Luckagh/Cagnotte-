@@ -1,1 +1,150 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=2.0.1"><title>Cagnotte</title></head><body><main id="main"><header><small>Suivi de ton objectif</small><h1>Cagnotte</h1><p id="subtitle"></p></header><section><p>Épargne confirmée</p><h2 id="balance"></h2><div class="stats"><div>Objectif<strong id="goalDisplay"></strong></div><div>Il reste<strong id="remaining"></strong></div><div>En attente<strong id="pending"></strong></div><div>Avec les ventes<strong id="potential"></strong></div></div><progress id="progress" max="100"></progress><div class="row"><span id="percent"></span><button id="settings" class="secondary">Modifier l’objectif</button></div><div id="settingsPanel" hidden><label>Nom de la cagnotte<input id="name" maxlength="200" placeholder="Sans nom"></label><label>Objectif (€)<input id="goal" type="number" min="0" step=".01"></label><button id="closeSettings">Terminer</button></div></section><section><h2>Ajouter une opération</h2><form id="form"><label>Intitulé</label><input id="label" placeholder="Libellé" required maxlength="200"><div class="formgrid"><div><label>Montant (€)</label><input id="amount" type="number" min=".01" max="100000000" step=".01" placeholder="Montant (€)" required></div><div><label>Statut</label><select id="status"><option value="confirmed">Confirmée</option><option value="pending">En attente</option></select></div></div><button id="submit">Ajouter à la cagnotte</button><button type="button" id="cancel" hidden>Annuler</button></form></section><section><div class="row"><h2>Épargne confirmée</h2><span class="tag">Disponible</span></div><div id="history"></div></section><section><div class="row"><h2>Ventes en attente</h2><span class="tag pending">Non encaissées</span></div><div id="pendingList"></div></section><section><h2>Sauvegarde et données</h2><button id="export">Exporter une sauvegarde</button><button id="import">Importer une sauvegarde</button><input id="file" type="file" accept=".json,application/json" hidden><button id="reset">Réinitialiser</button><p class="notice">Les données sont enregistrées sur cet appareil. Exporte régulièrement une sauvegarde.</p></section><footer>Cagnotte • v2.0.1</footer><p id="notice" role="status"></p></main><div id="update" hidden role="dialog" aria-modal="true"><div><h1>Mise à jour obligatoire</h1><h2 id="latest"></h2><p>Une nouvelle version est disponible. Mettez à jour pour continuer. Vos données seront conservées.</p><button id="refresh">Mettre à jour maintenant</button><p id="updateNotice"></p></div></div><script src="app.js?v=2.0.1"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cagnotte DJI">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Ma cagnotte DJI</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--text:#f4f6fb;--muted:#aab5c8;--line:#2c3953;--accent:#70a5ff;--green:#57d6a0;--red:#ff7777}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111a2d,#080c17 65%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+    main{max-width:720px;margin:0 auto}.top{padding:24px 4px 16px}.eyebrow{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.top h1{font-size:29px;margin:8px 0 4px}.sub{color:var(--muted);margin:0}
+    .card{background:rgba(21,29,49,.96);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 12px 30px #0002}
+    .amount{font-size:38px;font-weight:800;letter-spacing:-1px;margin:6px 0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--panel2);border-radius:13px;padding:12px}.stat b{display:block;font-size:19px;margin-top:5px}
+    .bar{height:12px;background:#303c55;border-radius:20px;overflow:hidden;margin:14px 0 8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#5797ff,#65d6b1);border-radius:20px;transition:width .2s}
+    h2{font-size:18px;margin:0 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+    button{border:0;border-radius:11px;padding:11px 14px;background:var(--accent);color:#071326;font-weight:700;font-size:14px;cursor:pointer}button.secondary{background:#2a3853;color:var(--text)}button.danger{background:#4b2833;color:#ffb5b5}button.small{padding:8px 10px;font-size:12px}
+    input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1527;color:var(--text);font-size:16px;margin:5px 0 12px}
+    label{display:block;color:var(--muted);font-size:13px;margin-top:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item-title{font-weight:650}.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#243c36;color:#8ee4bd}.tag.pending{background:#493b25;color:#ffd18a}
+    .item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.empty{color:var(--muted);font-size:14px;padding:8px 0}.notice{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+    dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);width:min(92vw,480px);padding:20px}dialog::backdrop{background:#0009}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+    @media(max-width:480px){.formgrid{grid-template-columns:1fr}.amount{font-size:34px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="eyebrow">Suivi de ton objectif</div><h1>Ma cagnotte DJI</h1><p class="sub">DJI Mini 3 + DJI RC</p></header>
+  <section class="card">
+    <div class="muted">Épargne confirmée</div><div class="amount" id="confirmedTotal">360,00 €</div>
+    <div class="stats">
+      <div class="stat"><span class="muted">Objectif</span><b id="goalLabel">569,00 €</b></div>
+      <div class="stat"><span class="muted">Il reste</span><b id="remaining">209,00 €</b></div>
+      <div class="stat"><span class="muted">En attente</span><b id="pendingTotal">167,00 €</b></div>
+      <div class="stat"><span class="muted">Avec les ventes</span><b id="potentialTotal">527,00 €</b></div>
+    </div>
+    <div class="bar"><div class="fill" id="progressFill"></div></div>
+    <div class="row"><span class="muted" id="progressText">63,3 % de l’objectif</span><button class="secondary small" id="editGoal">Modifier l’objectif</button></div>
+  </section>
+  <section class="card">
+    <h2>Ajouter une opération</h2>
+    <form id="addForm">
+      <label for="label">Intitulé</label><input id="label" maxlength="70" placeholder="Ex. Vente Vinted" required>
+      <div class="formgrid">
+        <div><label for="amount">Montant (€)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div>
+        <div><label for="status">Statut</label><select id="status"><option value="confirmed">Confirmée</option><option value="pending">En attente</option></select></div>
+      </div>
+      <button type="submit">Ajouter à la cagnotte</button>
+    </form>
+  </section>
+  <section class="card">
+    <div class="row"><h2>Épargne confirmée</h2><span class="tag">Disponible</span></div>
+    <div id="confirmedList"></div>
+  </section>
+  <section class="card">
+    <div class="row"><h2>Ventes en attente</h2><span class="tag pending">Non encaissées</span></div>
+    <div id="pendingList"></div>
+  </section>
+  <section class="card">
+    <h2>Sauvegarde et données</h2>
+    <div class="actions">
+      <button class="secondary" id="exportBtn">Exporter une sauvegarde</button>
+      <button class="secondary" id="importBtn">Importer une sauvegarde</button>
+      <button class="danger" id="resetBtn">Tout réinitialiser</button>
+    </div>
+    <input class="hidden" type="file" id="importFile" accept="application/json">
+    <p class="notice">Les changements sont enregistrés automatiquement sur cet iPhone, dans les données du site de Safari. Pour éviter toute perte, exporte régulièrement une sauvegarde. Effacer les données du site ou utiliser un autre navigateur/appareil peut supprimer ou ne pas retrouver ces données.</p>
+  </section>
+  <p class="notice" style="text-align:center">Application personnelle • Les ventes en attente ne sont pas incluses dans l’épargne confirmée.</p>
+</main>
+<dialog id="editDialog">
+  <h2>Modifier l’opération</h2>
+  <form id="editForm">
+    <label for="editLabel">Intitulé</label><input id="editLabel" maxlength="70" required>
+    <label for="editAmount">Montant (€)</label><input id="editAmount" type="number" min="0.01" step="0.01" required>
+    <div class="dialog-actions"><button type="button" class="secondary" id="cancelEdit">Annuler</button><button type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+<script>
+const KEY='cagnotte-dji-v1';
+const initial={
+  goal:569,
+  confirmed:[
+    {id:'c1',label:'Clarisse',amount:40},
+    {id:'c2',label:'Leboncoin',amount:52},
+    {id:'c3',label:'Anniversaire',amount:50},
+    {id:'c4',label:'Maryna',amount:20},
+    {id:'c5',label:'Béatrice',amount:20},
+    {id:'c6',label:'Mado',amount:150},
+    {id:'c7',label:'Evgeniya',amount:10},
+    {id:'c8',label:'Vinted',amount:18}
+  ],
+  pending:[
+    {id:'p1',label:'Vinted – acheteur en Autriche',amount:120},
+    {id:'p2',label:'Vinted',amount:32},
+    {id:'p3',label:'Vinted',amount:15}
+  ]
+};
+let state=load();
+let editing=null;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.confirmed)&&Array.isArray(s.pending)&&Number(s.goal)>0)return s;}catch(e){}return structuredClone(initial);}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function money(n){return Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});}
+function sum(a){return a.reduce((t,x)=>t+Number(x.amount),0);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const c=sum(state.confirmed),p=sum(state.pending),r=Math.max(0,state.goal-c),pct=state.goal?c/state.goal*100:0;
+ document.getElementById('confirmedTotal').textContent=money(c);
+ document.getElementById('goalLabel').textContent=money(state.goal);
+ document.getElementById('remaining').textContent=money(r);
+ document.getElementById('pendingTotal').textContent=money(p);
+ document.getElementById('potentialTotal').textContent=money(c+p);
+ document.getElementById('progressFill').style.width=Math.min(100,pct)+'%';
+ document.getElementById('progressText').textContent=pct.toLocaleString('fr-FR',{maximumFractionDigits:1})+' % de l’objectif';
+ renderList('confirmedList',state.confirmed,false);
+ renderList('pendingList',state.pending,true);
+}
+function renderList(id,items,pending){
+ const el=document.getElementById(id);
+ if(!items.length){el.innerHTML='<div class="empty">Aucune opération.</div>';return;}
+ el.innerHTML=items.map(x=>`<div class="item"><div class="row"><div><div class="item-title">${esc(x.label)}</div><div class="muted">${money(x.amount)}</div></div><span class="tag ${pending?'pending':''}">${pending?'En attente':'Confirmée'}</span></div><div class="item-actions">${pending?`<button class="small" data-action="confirm" data-id="${x.id}">Confirmer</button>`:''}<button class="small secondary" data-action="edit" data-id="${x.id}" data-pending="${pending}">Modifier</button><button class="small danger" data-action="delete" data-id="${x.id}" data-pending="${pending}">Supprimer</button></div></div>`).join('');
+}
+document.getElementById('addForm').addEventListener('submit',e=>{
+ e.preventDefault();const label=document.getElementById('label').value.trim(),amount=Number(document.getElementById('amount').value),status=document.getElementById('status').value;
+ if(!label||!Number.isFinite(amount)||amount<=0)return;
+ state[status==='pending'?'pending':'confirmed'].push({id:crypto.randomUUID(),label,amount:Math.round(amount*100)/100});save();e.target.reset();render();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');if(!b)return;
+ const pending=b.dataset.pending==='true',arr=pending?state.pending:state.confirmed,idx=arr.findIndex(x=>x.id===b.dataset.id);if(idx<0)return;
+ if(b.dataset.action==='confirm'){state.confirmed.push(arr.splice(idx,1)[0]);save();render();}
+ if(b.dataset.action==='delete'){if(confirm('Supprimer définitivement cette opération de cette cagnotte ?')){arr.splice(idx,1);save();render();}}
+ if(b.dataset.action==='edit'){editing={id:b.dataset.id,pending};const x=arr[idx];document.getElementById('editLabel').value=x.label;document.getElementById('editAmount').value=x.amount;document.getElementById('editDialog').showModal();}
+});
+document.getElementById('editForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!editing)return;const arr=editing.pending?state.pending:state.confirmed,x=arr.find(v=>v.id===editing.id);if(x){x.label=document.getElementById('editLabel').value.trim();x.amount=Math.round(Number(document.getElementById('editAmount').value)*100)/100;save();render();}document.getElementById('editDialog').close();editing=null;
+});
+document.getElementById('cancelEdit').onclick=()=>document.getElementById('editDialog').close();
+document.getElementById('editGoal').onclick=()=>{const v=prompt('Nouvel objectif en euros :',state.goal);if(v===null)return;const n=Number(v.replace(',','.'));if(Number.isFinite(n)&&n>0){state.goal=Math.round(n*100)/100;save();render();}else alert('Entre un montant supérieur à 0.');};
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sauvegarde-cagnotte-dji.json';a.click();URL.revokeObjectURL(a.href);};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!Array.isArray(s.confirmed)||!Array.isArray(s.pending)||!(Number(s.goal)>0))throw Error();state=s;save();render();alert('Sauvegarde restaurée.');}catch(err){alert('Fichier de sauvegarde invalide.');}e.target.value='';});
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Effacer toutes les opérations et remettre la cagnotte à zéro ? Cette action est irréversible sans sauvegarde.')){state={goal:569,confirmed:[],pending:[]};save();render();}};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+render();
+</script>
+</body></html>
