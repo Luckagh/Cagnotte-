@@ -1,0 +1,1 @@
+# Historique\n\n## v1.0.0\n- Cagnotte vierge, objectif et nom modifiables.\n- Opérations confirmées et en attente.\n- Sauvegardes JSON, PWA et contrôle obligatoire des versions.\n
