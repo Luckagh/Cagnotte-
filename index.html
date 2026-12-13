@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#111827">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Cagnotte DJI">
+  <meta name="apple-mobile-web-app-title" content="Cagnotte">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Ma cagnotte DJI</title>
+  <title>Ma cagnotte</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--text:#f4f6fb;--muted:#aab5c8;--line:#2c3953;--accent:#70a5ff;--green:#57d6a0;--red:#ff7777}
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--text:#f4f6fb;--muted:#aab5c8;--line:#2c3953;--accent:#6ee7b7;--green:#57d6a0;--red:#ff7777}
     *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111a2d,#080c17 65%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
     main{max-width:720px;margin:0 auto}.top{padding:24px 4px 16px}.eyebrow{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.top h1{font-size:29px;margin:8px 0 4px}.sub{color:var(--muted);margin:0}
     .card{background:rgba(21,29,49,.96);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 12px 30px #0002}
@@ -24,17 +24,19 @@
     .item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.empty{color:var(--muted);font-size:14px;padding:8px 0}.notice{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
     dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);width:min(92vw,480px);padding:20px}dialog::backdrop{background:#0009}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
     @media(max-width:480px){.formgrid{grid-template-columns:1fr}.amount{font-size:34px}}
-  </style>
+  
+ #splash{position:fixed;inset:0;z-index:100;background:#0b1020;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .2s}#splash img{width:96px;height:96px;border-radius:22px}.spinner{width:35px;height:35px;border-radius:50%;background:conic-gradient(transparent 5%,var(--accent) 90%,white);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),black 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),black 0);animation:spin .85s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#clock{font-size:23px;font-weight:650;font-variant-numeric:tabular-nums}#notificationWrap{overflow:hidden}#notificationWrap .card{margin:0 0 12px}#notificationButton.ok{background:#153b30;color:#57d6a0}button:disabled{opacity:.5} [hidden]{display:none!important}
+ </style>
 </head>
-<body>
+<body><div id="splash"><img src="icon-192.png" alt=""><strong style="font-size:25px">Cagnotte</strong><div class="spinner"></div><span class="notice">Version 2.0.0</span></div><script>setTimeout(()=>{const e=document.getElementById("splash");e.style.opacity="0";e.style.pointerEvents="none";setTimeout(()=>e.remove(),200)},1600)</script>
 <main>
-  <header class="top"><div class="eyebrow">Suivi de ton objectif</div><h1>Ma cagnotte DJI</h1><p class="sub">DJI Mini 3 + DJI RC</p></header>
+  <header class="top"><div class="row"><div><div class="notice" id="date"></div><div id="clock"></div></div><img src="icon-192.png" width="64" height="64" alt="" style="border-radius:16px"></div><div class="eyebrow">Suivi de ton objectif</div><h1>Ma cagnotte</h1><p class="sub">Définis ton objectif</p></header>
   <section class="card">
     <div class="muted">Épargne confirmée</div><div class="amount" id="confirmedTotal">360,00 €</div>
     <div class="stats">
       <div class="stat"><span class="muted">Objectif</span><b id="goalLabel">569,00 €</b></div>
       <div class="stat"><span class="muted">Il reste</span><b id="remaining">209,00 €</b></div>
-      <div class="stat"><span class="muted">En attente</span><b id="pendingTotal">167,00 €</b></div>
+      <div class="stat"><span class="muted">À encaisser</span><b id="pendingTotal">167,00 €</b></div>
       <div class="stat"><span class="muted">Avec les ventes</span><b id="potentialTotal">527,00 €</b></div>
     </div>
     <div class="bar"><div class="fill" id="progressFill"></div></div>
@@ -46,7 +48,7 @@
       <label for="label">Intitulé</label><input id="label" maxlength="70" placeholder="Ex. Vente Vinted" required>
       <div class="formgrid">
         <div><label for="amount">Montant (€)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div>
-        <div><label for="status">Statut</label><select id="status"><option value="confirmed">Confirmée</option><option value="pending">En attente</option></select></div>
+        <div><label for="status">Statut</label><select id="status"><option value="confirmed">Confirmée</option><option value="pending">À encaisser</option></select></div>
       </div>
       <button type="submit">Ajouter à la cagnotte</button>
     </form>
@@ -56,11 +58,11 @@
     <div id="confirmedList"></div>
   </section>
   <section class="card">
-    <div class="row"><h2>Ventes en attente</h2><span class="tag pending">Non encaissées</span></div>
+    <div class="row"><h2>Ventes à encaisser</h2><span class="tag pending">Non encaissées</span></div>
     <div id="pendingList"></div>
   </section>
-  <section class="card">
-    <h2>Sauvegarde et données</h2>
+  <div id="notificationWrap"><section class="card" id="notificationPanel">
+    <h2>Notifications iPhone</h2><div class="actions"><button id="enableNotifications">Autoriser les notifications</button><button class="secondary" id="testNotification">Tester</button></div><p class="notice" id="notificationStatus" role="status">Installe la cagnotte sur l’écran d’accueil pour activer les notifications.</p></section></div><section class="card"><h2>Sauvegarde et données</h2>
     <div class="actions">
       <button class="secondary" id="exportBtn">Exporter une sauvegarde</button>
       <button class="secondary" id="importBtn">Importer une sauvegarde</button>
@@ -69,8 +71,8 @@
     <input class="hidden" type="file" id="importFile" accept="application/json">
     <p class="notice">Les changements sont enregistrés automatiquement sur cet iPhone, dans les données du site de Safari. Pour éviter toute perte, exporte régulièrement une sauvegarde. Effacer les données du site ou utiliser un autre navigateur/appareil peut supprimer ou ne pas retrouver ces données.</p>
   </section>
-  <p class="notice" style="text-align:center">Application personnelle • Les ventes en attente ne sont pas incluses dans l’épargne confirmée.</p>
-</main>
+  <p class="notice" style="text-align:center">Application personnelle • Les ventes à encaisser ne sont pas incluses dans l’épargne confirmée.</p>
+<p class="notice" style="text-align:center">v2.0.0</p><div style="text-align:right"><button class="secondary" id="notificationButton">🔔 Notifications</button></div></main><dialog id="notificationDialog"><h2>Notifications iPhone</h2><p id="notificationDetail" class="notice"></p><div class="actions"><button id="notificationManage">Autoriser</button><button class="secondary" id="notificationRetest">Tester</button><button class="secondary" id="notificationClose">Fermer</button></div></dialog>
 <dialog id="editDialog">
   <h2>Modifier l’opération</h2>
   <form id="editForm">
@@ -80,33 +82,29 @@
   </form>
 </dialog>
 <script>
-const KEY='cagnotte-dji-v1';
-const initial={
-  goal:569,
-  confirmed:[
-    {id:'c1',label:'Clarisse',amount:40},
-    {id:'c2',label:'Leboncoin',amount:52},
-    {id:'c3',label:'Anniversaire',amount:50},
-    {id:'c4',label:'Maryna',amount:20},
-    {id:'c5',label:'Béatrice',amount:20},
-    {id:'c6',label:'Mado',amount:150},
-    {id:'c7',label:'Evgeniya',amount:10},
-    {id:'c8',label:'Vinted',amount:18}
-  ],
-  pending:[
-    {id:'p1',label:'Vinted – acheteur en Autriche',amount:120},
-    {id:'p2',label:'Vinted',amount:32},
-    {id:'p3',label:'Vinted',amount:15}
-  ]
-};
+const KEY='cagnotte.generic.v2';
+const initial={name:"",goal:0,confirmed:[],pending:[]};
 let state=load();
 let editing=null;
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.confirmed)&&Array.isArray(s.pending)&&Number(s.goal)>0)return s;}catch(e){}return structuredClone(initial);}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+const $=id=>document.getElementById(id), noticeStatus=$('notificationStatus'), testKey=KEY+'-notification-tested';
+let animating=false, animation=null, tested=false;try{tested=localStorage.getItem(testKey)==='1'}catch(e){}
+const permission=()=>('Notification' in window)?Notification.permission:'unsupported';
+function notificationStatus(){const p=permission(),ok=p==='granted';if(!ok){tested=false;try{localStorage.removeItem(testKey)}catch(e){}if(animation)animation.cancel();animating=false;}
+ const text=ok?'Notifications autorisées.':p==='denied'?'Notifications refusées. Vérifie les réglages iOS.':p==='unsupported'?'Ouvre la cagnotte depuis l’écran d’accueil pour activer les notifications.':'Autorisation nécessaire.';
+ noticeStatus.textContent=text;$('notificationDetail').textContent=text;$('notificationButton').textContent=ok?'✅ Notification OK':'🔔 Activer les notifications';$('notificationButton').classList.toggle('ok',ok);$('notificationWrap').hidden=ok&&tested&&!animating;$('enableNotifications').disabled=ok||p==='unsupported'||p==='denied';$('testNotification').disabled=!ok||animating;$('notificationManage').disabled=$('enableNotifications').disabled;$('notificationRetest').disabled=!ok||animating;}
+async function notify(title,body){if(permission()!=='granted')return false;try{const reg=await navigator.serviceWorker.getRegistration();if(!reg||!reg.active)throw Error();await reg.showNotification(title,{body,icon:'./icon-192.png'});return true;}catch(e){noticeStatus.textContent=$('notificationDetail').textContent='Envoi impossible. Réessaie après avoir relancé l’application.';return false;}}
+async function authorize(){try{if(permission()==='default')await Notification.requestPermission();}catch(e){}notificationStatus();}
+async function test(){if(animating||permission()!=='granted')return;animating=true;notificationStatus();if(!await notify("Cagnotte",'Notification de test.')){animating=false;$('testNotification').disabled=false;$('notificationRetest').disabled=false;return;}if(permission()!=='granted'){animating=false;notificationStatus();return;}if(!tested){$('notificationDialog').close();noticeStatus.textContent='Test réussi.';const wrap=$('notificationWrap');wrap.scrollIntoView({block:'nearest'});const height=wrap.getBoundingClientRect().height;animation=wrap.animate([{clipPath:'inset(0 0 0 0)',height:height+'px'},{clipPath:'inset(0 0 0 85%)',height:height+'px',offset:.85},{clipPath:'inset(0 0 0 100%)',height:'0px'}],{duration:3000,easing:'linear',fill:'forwards'});try{await animation.finished}catch(e){animating=false;notificationStatus();return;}animation.cancel();animation=null;}tested=true;try{localStorage.setItem(testKey,'1')}catch(e){}animating=false;notificationStatus();}
+$('enableNotifications').onclick=authorize;$('testNotification').onclick=test;$('notificationManage').onclick=authorize;$('notificationRetest').onclick=test;$('notificationButton').onclick=()=>{notificationStatus();$('notificationDialog').showModal()};$('notificationClose').onclick=()=>$('notificationDialog').close();
+function milestone(before){if(!state.goal)return;const after=sum(state.confirmed)/state.goal*100;const reached=[25,50,75,100].filter(n=>before<n&&after>=n).pop();if(reached)notify('Objectif : '+reached+' %','Épargne confirmée : '+money(sum(state.confirmed)));}
+function clock(){const d=new Date();$('date').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('clock').textContent=d.toLocaleTimeString('fr-FR');}clock();setInterval(clock,1000);notificationStatus();window.addEventListener('focus',notificationStatus);document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();notificationStatus()}});
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.confirmed)&&Array.isArray(s.pending)&&Number(s.goal)>=0)return s;}catch(e){}try{const old=JSON.parse(localStorage.getItem("cagnotte.independent.data"));if(old&&Array.isArray(old.operations)&&Number.isSafeInteger(old.goal)){return {name:old.name||"",goal:old.goal/100,confirmed:old.operations.filter(x=>x.status==="confirmed").map(x=>({...x,amount:x.amount/100})),pending:old.operations.filter(x=>x.status==="pending").map(x=>({...x,amount:x.amount/100}))};}}catch(e){}return structuredClone(initial);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("Enregistrement impossible. Exporte une sauvegarde.");throw e;}}
 function money(n){return Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});}
 function sum(a){return a.reduce((t,x)=>t+Number(x.amount),0);}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(){
+ document.querySelector(".sub").textContent=state.name||"Définis ton objectif";
  const c=sum(state.confirmed),p=sum(state.pending),r=Math.max(0,state.goal-c),pct=state.goal?c/state.goal*100:0;
  document.getElementById('confirmedTotal').textContent=money(c);
  document.getElementById('goalLabel').textContent=money(state.goal);
@@ -121,17 +119,17 @@ function render(){
 function renderList(id,items,pending){
  const el=document.getElementById(id);
  if(!items.length){el.innerHTML='<div class="empty">Aucune opération.</div>';return;}
- el.innerHTML=items.map(x=>`<div class="item"><div class="row"><div><div class="item-title">${esc(x.label)}</div><div class="muted">${money(x.amount)}</div></div><span class="tag ${pending?'pending':''}">${pending?'En attente':'Confirmée'}</span></div><div class="item-actions">${pending?`<button class="small" data-action="confirm" data-id="${x.id}">Confirmer</button>`:''}<button class="small secondary" data-action="edit" data-id="${x.id}" data-pending="${pending}">Modifier</button><button class="small danger" data-action="delete" data-id="${x.id}" data-pending="${pending}">Supprimer</button></div></div>`).join('');
+ el.innerHTML=items.map(x=>`<div class="item"><div class="row"><div><div class="item-title">${esc(x.label)}</div><div class="muted">${money(x.amount)}</div></div><span class="tag ${pending?'pending':''}">${pending?'À encaisser':'Confirmée'}</span></div><div class="item-actions">${pending?`<button class="small" data-action="confirm" data-pending="true" data-id="${esc(x.id)}">Encaisser</button>`:''}<button class="small secondary" data-action="edit" data-id="${esc(x.id)}" data-pending="${pending}">Modifier</button><button class="small danger" data-action="delete" data-id="${esc(x.id)}" data-pending="${pending}">Supprimer</button></div></div>`).join('');
 }
 document.getElementById('addForm').addEventListener('submit',e=>{
  e.preventDefault();const label=document.getElementById('label').value.trim(),amount=Number(document.getElementById('amount').value),status=document.getElementById('status').value;
  if(!label||!Number.isFinite(amount)||amount<=0)return;
- state[status==='pending'?'pending':'confirmed'].push({id:crypto.randomUUID(),label,amount:Math.round(amount*100)/100});save();e.target.reset();render();
+ const before=(state.goal?sum(state.confirmed)/state.goal*100:0);state[status==='pending'?'pending':'confirmed'].push({id:crypto.randomUUID(),label,amount:Math.round(amount*100)/100});save();e.target.reset();render();notify(status==='pending'?'Vente à encaisser':'Épargne ajoutée',label+' : '+money(amount));milestone(before);
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-action]');if(!b)return;
  const pending=b.dataset.pending==='true',arr=pending?state.pending:state.confirmed,idx=arr.findIndex(x=>x.id===b.dataset.id);if(idx<0)return;
- if(b.dataset.action==='confirm'){state.confirmed.push(arr.splice(idx,1)[0]);save();render();}
+ if(b.dataset.action==='confirm'){const before=(state.goal?sum(state.confirmed)/state.goal*100:0);const item=arr.splice(idx,1)[0];state.confirmed.push(item);save();render();notify('Vente encaissée',item.label+' : '+money(item.amount));milestone(before);}
  if(b.dataset.action==='delete'){if(confirm('Supprimer définitivement cette opération de cette cagnotte ?')){arr.splice(idx,1);save();render();}}
  if(b.dataset.action==='edit'){editing={id:b.dataset.id,pending};const x=arr[idx];document.getElementById('editLabel').value=x.label;document.getElementById('editAmount').value=x.amount;document.getElementById('editDialog').showModal();}
 });
@@ -139,11 +137,11 @@ document.getElementById('editForm').addEventListener('submit',e=>{
  e.preventDefault();if(!editing)return;const arr=editing.pending?state.pending:state.confirmed,x=arr.find(v=>v.id===editing.id);if(x){x.label=document.getElementById('editLabel').value.trim();x.amount=Math.round(Number(document.getElementById('editAmount').value)*100)/100;save();render();}document.getElementById('editDialog').close();editing=null;
 });
 document.getElementById('cancelEdit').onclick=()=>document.getElementById('editDialog').close();
-document.getElementById('editGoal').onclick=()=>{const v=prompt('Nouvel objectif en euros :',state.goal);if(v===null)return;const n=Number(v.replace(',','.'));if(Number.isFinite(n)&&n>0){state.goal=Math.round(n*100)/100;save();render();}else alert('Entre un montant supérieur à 0.');};
-document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sauvegarde-cagnotte-dji.json';a.click();URL.revokeObjectURL(a.href);};
+document.getElementById('editGoal').onclick=()=>{const label=prompt("Nom de la cagnotte :",state.name||"");if(label===null)return;const v=prompt('Nouvel objectif en euros :',state.goal);if(v===null)return;const n=Number(v.replace(',','.'));if(Number.isFinite(n)&&n>=0){state.name=label.trim();state.goal=Math.round(n*100)/100;save();render();}else alert('Entre un montant positif ou nul.');};
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sauvegarde-cagnotte.json';a.click();URL.revokeObjectURL(a.href);};
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!Array.isArray(s.confirmed)||!Array.isArray(s.pending)||!(Number(s.goal)>0))throw Error();state=s;save();render();alert('Sauvegarde restaurée.');}catch(err){alert('Fichier de sauvegarde invalide.');}e.target.value='';});
-document.getElementById('resetBtn').onclick=()=>{if(confirm('Effacer toutes les opérations et remettre la cagnotte à zéro ? Cette action est irréversible sans sauvegarde.')){state={goal:569,confirmed:[],pending:[]};save();render();}};
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{let s=JSON.parse(await f.text());if(s.schema===1&&Array.isArray(s.operations))s={name:s.name,goal:s.goal/100,confirmed:s.operations.filter(x=>x.status==="confirmed").map(x=>({...x,amount:x.amount/100})),pending:s.operations.filter(x=>x.status==="pending").map(x=>({...x,amount:x.amount/100}))};if(!Array.isArray(s.confirmed)||!Array.isArray(s.pending)||!(Number(s.goal)>=0))throw Error();state=s;save();render();alert('Sauvegarde restaurée.');}catch(err){alert('Fichier de sauvegarde invalide.');}e.target.value='';});
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Effacer toutes les opérations et remettre la cagnotte à zéro ? Cette action est irréversible sans sauvegarde.')){state={name:"",goal:0,confirmed:[],pending:[]};save();render();}};
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 render();
 </script>
