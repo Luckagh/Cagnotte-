@@ -1,4 +1,4 @@
-const CACHE="cagnotte.generic.v2-cache-3.0.0";
+const CACHE="cagnotte.generic.v2-cache-3.0.0-progression";
 const ROOT=new URL("./",self.registration.scope).href;
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./version.json"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));

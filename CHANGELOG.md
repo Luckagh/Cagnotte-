@@ -1,6 +1,7 @@
 # Historique des versions
 
 ## v3.0.0
+- Révision du bloc de progression : anneau animé, dégradé bleu-turquoise-vert, quatre paliers et surplus rouge en pourcentage. Version conservée.
 - Tableau de bord, écran de chargement minimaliste, navigation, thème adaptatif et animations.
 - Montants négatifs, nom et objectif personnalisables, recherche et annulation de suppression.
 - Graphique d'évolution, statistiques des revenus, simulateur d'achat, planification et versements mensuels à confirmer.

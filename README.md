@@ -9,6 +9,7 @@
 Aucun serveur, build, Node, compte supplémentaire ou abonnement requis. Ne publie pas ta sauvegarde personnelle sur GitHub.
 
 ## Nouveautés
+- Révision de la progression (toujours v3.0.0) : anneau et barre à paliers synchronisés, surplus rouge en pourcentage, tableau de bord conservé.
 - Tableau de bord, logo original, écran de chargement vert minimaliste d'environ 1,75 s après chargement du document, Horloge. Adaptation clair/sombre et navigation.
 - Montants signés avec virgule ou point, calculs en centimes, objectif de montant nul ou positif, nom libre.
 - Historique filtrable, édition, encaissement, suppression annulable (dernière suppression seulement, jusqu'à la suivante ou la fermeture du bandeau).
