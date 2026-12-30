@@ -1,13 +1,12 @@
-# Nouveautés
+# Cagnotte — historique des versions
 
-## 4.0.1
-- Connecteur WalletWallet : clé locale, création et actualisation des cartes, thème vert gratuit.
-- Réouverture de la carte existante, limitation des envois inutiles et nouveau cache.
-- Aucune migration supplémentaire du coffre v4.
+## 4.0.0 — révision corrective r2 (30 décembre 2026)
 
-## 4.0.0
-- Multi-cagnottes, archivage réversible et transferts appariés.
-- Corbeille persistante, catégories personnalisées, rapports et CSV.
-- Aperçu Apple Wallet en direct, service de signature et mise à jour facultatif (séparé).
-- Migration non destructive de la v3 et des formats précédents.
-- Design, historique, anneau, paliers, surplus rouge, hors ligne et confidentialité conservés.
+- Version affichée cohérente : 4.0.0 (révision interne 20261230-r2).
+- Nouveau cache isolé, chargement réseau prioritaire et repli hors ligne.
+- Vérification manuelle de la version publiée, sans réponse de cache trompeuse.
+- Migration et conservation des anciennes données ; prévention des écritures obsolètes.
+- Validation des sauvegardes et transferts, restauration de corbeille renforcée.
+- Aperçu Wallet vert, intégration WalletWallet, vérification de clé et rattachement d'une carte existante.
+- Synchronisation des modifications sans recréer la carte ; traitement des erreurs et des quotas.
+- Plusieurs cagnottes, archives, catégories, transferts, bilans et exports.

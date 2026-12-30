@@ -1,12 +1,12 @@
-# Cagnotte v4.0.1 — GitHub Pages
+# Cagnotte v4.0.0 (révision r2) — GitHub Pages
 
 Application web progressive autonome. Aucun compte bancaire, aucune connexion à Apple requise pour le suivi de l'épargne.
 
 ## Installation / mise à jour
-1. Dans la v3, Réglages > Exporter JSON. Garder la copie hors du navigateur.
-2. Extraire ce ZIP. Remplacer les fichiers de la racine du dépôt GitHub Pages existant par ceux de ce dossier. Ne pas changer le domaine ni le chemin.
-3. Attendre la publication GitHub Pages. Ouvrir la cagnotte en ligne, puis fermer et rouvrir l'application sur l'écran d'accueil. Vérifier v4.0.1 dans Réglages et les montants.
-4. Si nécessaire, importer la sauvegarde v3. Ne pas supprimer l'application ni effacer les données Safari avant d'avoir vérifié la migration.
+1. Dans ta version actuelle, Réglages > Exporter JSON. Garder la copie hors du navigateur.
+2. Extraire ce ZIP. Dans le dépôt GitHub Pages existant, branche main, utiliser Add file > Upload files. Envoyer les fichiers extraits (pas le ZIP lui-même), puis Commit changes. Ne pas changer le domaine ni le chemin. Les anciens app.js et style.css ne sont plus nécessaires : index.html contient l'application entière.
+3. Dans Actions, attendre la coche verte du dernier déploiement. Un workflow en attente de runner est un problème de disponibilité GitHub, non corrigé par ce ZIP : ne pas multiplier les commits pendant l'attente. Ouvrir la cagnotte en ligne, puis fermer et rouvrir l'application sur l'écran d'accueil. Vérifier v4.0.0 (révision r2) dans Réglages et les montants.
+4. Dans Réglages, Vérifier la mise à jour compare la version et la révision publiées. La révision attendue est 20261230-r2. Si nécessaire, importer la sauvegarde. Ne pas supprimer l'application ni effacer les données Safari avant d'avoir vérifié la migration.
 
 Les anciennes clés de stockage sont conservées; les nouvelles écritures utilisent un coffre v4 distinct. Revenir à la v3 ne reflète donc pas les modifications effectuées en v4.
 Le stockage local dépend du navigateur et de l'origine; une réinstallation ou un effacement peut le supprimer. Faire régulièrement un export JSON.
@@ -25,7 +25,8 @@ Le stockage local dépend du navigateur et de l'origine; une réinstallation ou 
 3. Coller la clé dans ce formulaire (jamais sur GitHub ni en chat). Tester la clé, puis enregistrer.
 4. Appuyer sur Créer ma carte et accepter l'envoi du nom, solde confirmé, objectif, progression et statut. Ensuite Ouvrir dans Apple Cartes et suivre le bouton d'ajout de WalletWallet.
 5. Les changements sont envoyés lorsque l'app est ouverte et connectée. Le bouton Actualiser ma carte permet un essai manuel. Aucune nouvelle carte n'est créée à chaque modification.
-6. Si un envoi est incertain, consulter le tableau de bord WalletWallet avant de réessayer la création. Si la connexion API directe est bloquée par le navigateur, un relais HTTPS privé pourra être nécessaire. Pas de serveur personnel requis si l'accès API direct fonctionne.
+6. Pour rattacher une carte existante, choisir Rattacher une carte existante et saisir son serialNumber depuis le tableau de bord.
+7. Si un envoi est incertain, consulter le tableau de bord WalletWallet avant de réessayer la création. Si la connexion API directe est bloquée par le navigateur, un relais HTTPS privé pourra être nécessaire. Pas de serveur personnel requis si l'accès API direct fonctionne.
 
 La clé est stockée en clair dans le stockage local du navigateur pour l'usage personnel sur un appareil de confiance. Elle n'est ni dans le code public, ni dans l'export JSON. Elle autorise l'accès à toutes les cartes du compte WalletWallet : ne pas la partager, et la renouveler en cas de fuite. Le lien d'installation doit rester privé. Les données de la carte sont conservées par WalletWallet. Le mode confidentialité de Cagnotte n'efface pas les montants visibles dans Apple Cartes. Déconnecter supprime la clé et les liens de cet appareil, mais ne révoque pas les cartes déjà installées. Gérer les cartes dans le tableau de bord WalletWallet puis les supprimer dans Cartes si besoin.
 
@@ -36,3 +37,5 @@ Sources : https://www.walletwallet.dev/docs/ ; https://www.walletwallet.dev/llms
 ## Vérifications
 Tests locaux de logique JavaScript : migration v1–v3, montants, progressions, édition, corbeille, import, transferts, rechargement, aperçu.
 Tests HTTP simulés : création, actualisation, absence de doublons, gestion du quota, conservation de l’identifiant. Pas de clé réelle, de test API authentifié ni de validation sur iPhone réel.
+
+Tests unitaires simulés supplémentaires : rattachement GET puis PUT, refus des transferts incomplets, protection contre écrasement par une autre fenêtre, cache isolé par chemin GitHub Pages, priorité réseau, repli hors ligne, vérification de version non mise en cache. Pas de test de rendu Safari réel.
