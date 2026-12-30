@@ -1,5 +1,10 @@
 # Nouveautés
 
+## 4.0.1
+- Connecteur WalletWallet : clé locale, création et actualisation des cartes, thème vert gratuit.
+- Réouverture de la carte existante, limitation des envois inutiles et nouveau cache.
+- Aucune migration supplémentaire du coffre v4.
+
 ## 4.0.0
 - Multi-cagnottes, archivage réversible et transferts appariés.
 - Corbeille persistante, catégories personnalisées, rapports et CSV.
