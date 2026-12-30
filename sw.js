@@ -1,6 +1,6 @@
 const ROOT = new URL("./", self.registration.scope);
 const PREFIX = "cagnotte-cache:" + ROOT.href + ":";
-const CACHE = PREFIX + "4.0.0-20261230-r2";
+const CACHE = PREFIX + "3.0.0-20261231-wallet-r1";
 const ASSETS = ["index.html","manifest.webmanifest","icon-192.png","icon-512.png","version.json"];
 const absolute = path => new URL(path, ROOT).href;
 self.addEventListener("install", e => e.waitUntil((async () => {
