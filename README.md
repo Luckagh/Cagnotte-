@@ -1,32 +1,33 @@
-# Cagnotte v3.0.0 (classique)
+# Cagnotte v4.0.0 — GitHub Pages
 
-## Installation / mise à jour sur GitHub Pages
-1. Dans la v2.0.0, exporte une sauvegarde JSON dans Fichiers.
-2. Décompresse cette archive et transfère les huit fichiers à la racine du **même dépôt de Cagnotte classique**, sur la branche publiée par GitHub Pages. Remplace les anciens fichiers du même nom. Ne change pas l'URL de l'application.
-3. Valide (Commit changes), attends la fin du déploiement Pages, puis ouvre l'application en ligne. Ferme et relance l'icône sur l'écran d'accueil si l'ancien affichage persiste. N'efface pas les données Safari.
-4. Vérifie le numéro v3.0.0 et tes opérations. Si nécessaire, importe ta sauvegarde dans Réglages.
+Application web progressive autonome. Aucun compte bancaire, aucune connexion à Apple requise pour le suivi de l'épargne.
 
-Aucun serveur, build, Node, compte supplémentaire ou abonnement requis. Ne publie pas ta sauvegarde personnelle sur GitHub.
+## Installation / mise à jour
+1. Dans la v3, Réglages > Exporter JSON. Garder la copie hors du navigateur.
+2. Extraire ce ZIP. Remplacer les fichiers de la racine du dépôt GitHub Pages existant par ceux de ce dossier. Ne pas changer le domaine ni le chemin.
+3. Attendre la publication GitHub Pages. Ouvrir la cagnotte en ligne, puis fermer et rouvrir l'application sur l'écran d'accueil. Vérifier v4.0.0 dans Réglages et les montants.
+4. Si nécessaire, importer la sauvegarde v3. Ne pas supprimer l'application ni effacer les données Safari avant d'avoir vérifié la migration.
 
-## Nouveautés
-- Révision de la progression (toujours v3.0.0) : anneau et barre à paliers synchronisés, surplus rouge en pourcentage, tableau de bord conservé.
-- Tableau de bord, logo original, écran de chargement vert minimaliste d'environ 1,75 s après chargement du document, Horloge. Adaptation clair/sombre et navigation.
-- Montants signés avec virgule ou point, calculs en centimes, objectif de montant nul ou positif, nom libre.
-- Historique filtrable, édition, encaissement, suppression annulable (dernière suppression seulement, jusqu'à la suivante ou la fermeture du bandeau).
-- Outils : graphique, provenance des revenus, simulateur d'achat, projection mensuelle et versements programmés.
-- Réglages, confidentialité visuelle, centre de notifications, historique des versions.
-- Sauvegarde JSON, indicateur local, cache hors ligne.
+Les anciennes clés de stockage sont conservées; les nouvelles écritures utilisent un coffre v4 distinct. Revenir à la v3 ne reflète donc pas les modifications effectuées en v4.
+Le stockage local dépend du navigateur et de l'origine; une réinstallation ou un effacement peut le supprimer. Faire régulièrement un export JSON.
 
-## Données
-La clé v2.0.0 "cagnotte.generic.v2" reste identique ; migration du format v1 "cagnotte.independent.data" et import des sauvegardes v1 et v2. La cagnotte vierge conserve un objectif nul et aucun nom. Les nouvelles métadonnées sont ajoutées sans effacer les anciennes opérations. Aucun montant ni donnée personnelle n'est inclus dans l'archive.
-Le graphique prend le solde d'ouverture v3 comme point de départ ; les dates et soldes historiques inconnus ne sont pas inventés.
-Les versements mensuels nécessitent une confirmation manuelle ; ils ne changent pas le solde d'eux-mêmes. Une échéance ignorée passe au mois suivant. Les mois plus courts utilisent leur dernier jour.
-La confidentialité masque visuellement les montants ; ce n'est pas le chiffrement ni une protection par code.
+## Fonctionnalités
+- Design vert, anneau et 4 paliers, surplus rouge, opérations négatives et ventes en attente.
+- Plusieurs cagnottes, archives réactivables (encore consultables et modifiables), transferts internes à deux écritures, annulables ensemble.
+- Corbeille par cagnotte et restauration, catégories personnalisées, bilan mensuel/annuel/global sans transferts, export CSV et sauvegarde JSON.
+- Suivi historique de solde, objectifs, versements programmés à confirmer, notifications locales à l'action (pas d'alarme garantie si l'app est fermée), thème automatique, mode confidentialité.
+- Mode hors ligne après chargement et mise en cache initiale; démarrage prévu 1,75 s. Aucune mise à jour obligatoire.
+- Aperçu Wallet dynamique, dans Réglages. Carte d'information, pas de paiement.
 
-## Hors ligne et notifications
-Après une première ouverture en ligne et activation réussie du service worker, les ressources sont disponibles hors ligne. Les données restent locales au navigateur et à l'origine web. L'installation sur l'écran d'accueil peut avoir son propre stockage selon l'appareil : conserve le même raccourci et une sauvegarde.
-Les notifications sont enregistrées dans le centre intégré. Les notifications système utilisent l'autorisation iPhone et un service worker actif ; l'OS décide de leur affichage. Pas de serveur push, pas d'envoi garanti en arrière-plan lorsque l'application est fermée.
-Pas de mise à jour obligatoire.
+## Wallet
+Le ZIP web ne contient aucun certificat ni clé. En l'état, l'aperçu fonctionne; l'ajout à Apple Cartes et l'actualisation réelle nécessitent le serveur complémentaire HTTPS et un certificat Pass Type ID Apple valide.
+Installer le serveur séparément, puis saisir son URL et sa clé secrète dans Réglages > Apple Wallet. La carte transmet uniquement le nom, le solde confirmé, l'objectif, l'état archivé et son identifiant. Le serveur stocke ces données. La clé de connexion est enregistrée localement dans le navigateur, et n'est pas incluse dans l'export.
+L'envoi se fait lors des changements lorsque l'application est ouverte et connectée, ou manuellement. En cas de panne, réessayer une fois en ligne. L'interface Apple Wallet impose sa mise en page : la barre graphique de l'aperçu local n'est pas garantie sur la vraie carte. Désactiver la connexion n'enlève pas une carte existante de Wallet; il faut la supprimer dans Cartes.
+Ne jamais déposer les certificats privés ni la clé d'accès sur GitHub Pages.
 
-## Vérification
-Tests automatisés de la logique JavaScript (DOM simulé) : migration v1/v2, montants négatifs, modification, suppression/annulation, confirmation, simulation, planning, récurrence mensuelle, sauvegarde et import, données illisibles non écrasées. Tests de syntaxe du JavaScript et du service worker. Interface Safari/iPhone, notifications réelles et cache hors ligne non vérifiés sur un appareil physique.
+Sources Apple : https://developer.apple.com/help/account/capabilities/create-wallet-identifiers-and-certificates/
+https://developer.apple.com/documentation/walletpasses/adding-a-web-service-to-update-passes
+
+## Vérifications
+Tests locaux de logique JavaScript : migration v1–v3, montants, progressions, édition, corbeille, import, transferts, rechargement, aperçu.
+Pas de validation sur iPhone réel ni de carte Apple signée avec un certificat Apple; la mise en service nécessitera ces essais.
