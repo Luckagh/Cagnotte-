@@ -1,35 +1,24 @@
 # Cagnotte — historique des versions
 
-## v3.0.0 améliorée — 31 décembre 2026
+L’accueil contient un widget de suivi. Les fiches affichent les drapeaux des pays reconnus. Quand le navigateur signale une perte de connexion, l’ajout est bloqué et le formulaire reste ouvert. Une fois la connexion rétablie, touche Enregistrer. Fermer le formulaire ou recharger la page peut faire perdre une saisie non enregistrée. Les fiches existantes restent consultables.
 
-- Aperçu Apple Wallet en vert, création et rattachement via WalletWallet.
-- Mise à jour du solde et des informations de la carte.
-- Version 3.0.0 conservée, vérification de révision et cache corrigé.
-- Interface, fonctions et stockage de la v3 conservés.
+## 4.0.0 — révision r5 (31 décembre 2026)
 
-# Historique des versions
+- Alerte hors ligne avec retour au formulaire et nouvelle tentative.
 
-## v3.0.0
-- Révision du bloc de progression : anneau animé, dégradé bleu-turquoise-vert, quatre paliers et surplus rouge en pourcentage. Version conservée.
-- Tableau de bord, écran de chargement minimaliste, navigation, thème adaptatif et animations.
-- Montants négatifs, nom et objectif personnalisables, recherche et annulation de suppression.
-- Graphique d'évolution, statistiques des revenus, simulateur d'achat, planification et versements mensuels à confirmer.
-- Réglages, notifications, confidentialité, stockage local, historique des versions.
-- Sauvegardes compatibles v1/v2, fonctionnement hors ligne, logo vert inchangé.
+## 4.0.0 — révision r4 (31 décembre 2026)
 
-## v2.0.1 (ancienne branche)
-- Actualisation bornée dans le temps.
-- Cache versionné et rechargement à activation du service worker.
-- Erreurs de vérification visibles, données et design conservés.
+- Ajout du suivi multi-transporteurs et des archives locales.
+- Pays de départ et de destination, expéditeur et destination modifiables.
+- Quatre étapes colorées avec lieu, date et heure saisis manuellement.
 
-## v2.0.0
-- Refonte visuelle inspirée de Cagnotte DJI, quatre indicateurs et listes séparées.
-- Édition conception : horloge, nouveau logo, chargement animé, notifications et statut, sauvegarde originale, mode hors ligne.
-- Retrait de l'IA et de la mise à jour obligatoire dans l'édition conception.
+## 4.0.0 — révision corrective r2 (30 décembre 2026)
 
-## v1.0.0
-- Cagnotte vierge, objectif et nom modifiables.
-- Opérations confirmées et en attente.
-- Sauvegardes JSON, PWA et contrôle obligatoire des versions à cette époque.
-
-Les notes v1.0.0, v2.0.0 et v2.0.1 sont issues des archives de Cagnotte classique. La v2.0.0 conception est la base de cette v3.
+- Version affichée cohérente : 4.0.0 (révision interne 20261231-colis-r4).
+- Nouveau cache isolé, chargement réseau prioritaire et repli hors ligne.
+- Vérification manuelle de la version publiée, sans réponse de cache trompeuse.
+- Migration et conservation des anciennes données ; prévention des écritures obsolètes.
+- Validation des sauvegardes et transferts, restauration de corbeille renforcée.
+- Aperçu Wallet vert, intégration WalletWallet, vérification de clé et rattachement d'une carte existante.
+- Synchronisation des modifications sans recréer la carte ; traitement des erreurs et des quotas.
+- Plusieurs cagnottes, archives, catégories, transferts, bilans et exports.
